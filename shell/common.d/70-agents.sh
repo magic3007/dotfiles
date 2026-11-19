@@ -60,6 +60,7 @@ _agy_run() {
 
 agyh() { _agy_run "$HOME/.gemini"   gemini-4-hydrogen-medium "$@"; }
 agyc() { _agy_run "$HOME/.gemini-2" gemini-4-carbon-medium   "$@"; }
+agyn() { _agy_run "$HOME/.gemini-2" gemini-4-neon-medium     "$@"; }
 
 # claude code with a custom Anthropic-compatible API
 # Reference: https://api-docs.deepseek.com/guides/anthropic_api
