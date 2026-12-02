@@ -214,6 +214,15 @@ providers:
       name: gemini-4-hydrogen-xhigh
       contextWindow: 1048576
       maxTokens: 943718
+    # Argon 与 Hydrogen 是同一个 Antigravity（Cloud Code）账号下的两套 Gemini 4 池，
+    # 差别只在档位：argon 上游只发 -high，hydrogen 只发 -xhigh。数值与上面
+    # hydrogen 条目同源：目录 context_length 1048576、openrouter top_provider
+    # max_completion_tokens 943718（2026-11-14 查）；2026-11-15 直连 kafara
+    # /v1/messages 实测 max_tokens=943718 回 200，故不按 64000 截断。
+    - id: gemini-4-argon-high
+      name: gemini-4-argon-high
+      contextWindow: 1048576
+      maxTokens: 943718
   # 火山引擎方舟 Coding Plan（Pro 订阅）。本机只用 Kimi-K3.1-Pro，所以这里写成
   # 静态 provider（不经 gateways-login.json 发现）：发现结果会把账号下 38 个模型
   # 全拉进来，deepseek/doubao/glm 就仍可被选中。apiKey 用 `!命令` 引用，理由同
