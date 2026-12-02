@@ -30,6 +30,18 @@ Tracked keys are the permission policy:
 |---|---|---|
 | `toolPermission` | `strict`, `proceed-in-sandbox`, `request-review` (default), `always-proceed` | `always-proceed` |
 | `artifactReviewPolicy` | `always-proceed` | `always-proceed` |
+| `statusLine` | `{type, command, enabled}`; `type: "command"` runs `command` through a shell and renders its stdout | `scripts/tools/agy-statusline.sh` via `~/.local/bin/agy-statusline` |
+
+`statusLine.command` receives one JSON object on stdin per render — `session_id`,
+`conversation_id`, `model`, `workspace`, `context_window`, `quota`, `cycle_mode`,
+`agent_state`, `sandbox`, `email`, `version`, `terminal_width` — and `agy` strips
+ANSI from the output, so the script renders plain text and truncates to
+`terminal_width` itself. `session_id` stays empty until the first turn creates a
+conversation. The tracked script renders the built-in segments (`cycle_mode`,
+model, effort) plus `<session_id>` with Nerd Font icons, because the built-in bar cannot be
+extended. `/statusline` inside a session overrides the tracked value until the
+next sync; a bare `/statusline` toggles `statusLine.enabled` off in the live
+settings, which the next sync writes back.
 
 So plain `agy` starts with full permissions; the `--dangerously-skip-permissions`
 flag the `agyh`/`agyc` wrappers pass is redundant with it.
