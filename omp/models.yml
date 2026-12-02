@@ -136,18 +136,50 @@ providers:
       thinking:
         mode: anthropic-adaptive
         efforts: ["low","medium","high","xhigh","max"]
-    # gemini-4-carbon 是 Gemini 家族的发现模型。mafia 网关 /v1/models 不返回
-    # token_limits，不声明就只能落插件兜底 200000/64000。窗口与输出上限取自
-    # openrouter 同 id 的真实元数据（2026-11-13 查 /api/v1/models：
-    # context_length 1048576、max_completion_tokens 943718，即 1M / 944K）。
-    # 只写这两项：thinking 档位与 headers 沿用发现结果，别覆盖掉。
-    # 为什么 maxTokens 要显式写：它只是「请求参数上限」这一侧的值，不写时 omp
-    # 按 64000 截断，长输出会被提前掐掉（类比 C++ 里给 vector::reserve 传了错的
-    # 容量，容量不等于实际需求但会限制上面的分配）。
+    # Gemini 4 家族（carbon/hydrogen/neon）。两条事实决定这个块：
+    # 1) mafia 网关对这三个 id 拒绝跨协议转换：/v1/messages 与 /v1/chat/completions
+    #    都回 403 cross_protocol_not_allowed，只有原生 /v1beta/models/<id>:generateContent
+    #    是 200（2026-12-02 实测）。所以每条都要 api: google-generative-ai +
+    #    带 /v1beta 的 baseUrl，否则按 provider 的 anthropic-messages 发必 403。
+    # 2) 网关 /v1/models 不返回 token_limits，不声明就落插件兜底 200000/64000。
+    #    窗口与输出上限取自 openrouter 同 id 的真实元数据（2026-12-02 查
+    #    /api/v1/models：三个 id 均 context_length 1048576、max_completion_tokens
+    #    943718，即 1M / 944K）。
+    # maxTokens 必须显式写：不写时 omp 按 64000 截断，长输出会被提前掐掉。
+    # 3) thinking 必须显式声明成 google-level + low/medium/high：网关只接
+    #    thinkingLevel 的 LOW/MEDIUM/HIGH（2026-12-02 实测 MINIMAL 与 XHIGH/MAX
+    #    都 400，报 "thinkingLevel supports LOW, MEDIUM, HIGH"），而发现结果给的
+    #    档位含 minimal，minimal 会发 MINIMAL 必 400。xhigh/max 本身映射到 HIGH，
+    #    但声明里不留它们，免得档位表说谎。
+    #    thinking off 时 omp 整块省略 thinkingConfig（schema 没有 suppressWhenOff
+    #    字段），网关按默认走，实测 200。
     - id: gemini-4-carbon
       name: gemini-4-carbon
+      api: google-generative-ai
+      baseUrl: https://api-mercer.xaminim.com/v1beta
       contextWindow: 1048576
       maxTokens: 943718
+      thinking:
+        mode: google-level
+        efforts: ["low","medium","high"]
+    - id: gemini-4-hydrogen
+      name: gemini-4-hydrogen
+      api: google-generative-ai
+      baseUrl: https://api-mercer.xaminim.com/v1beta
+      contextWindow: 1048576
+      maxTokens: 943718
+      thinking:
+        mode: google-level
+        efforts: ["low","medium","high"]
+    - id: gemini-4-neon
+      name: gemini-4-neon
+      api: google-generative-ai
+      baseUrl: https://api-mercer.xaminim.com/v1beta
+      contextWindow: 1048576
+      maxTokens: 943718
+      thinking:
+        mode: google-level
+        efforts: ["low","medium","high"]
   # kafara（ai.kafara.men）：窗口/输出上限按网关 GET /v1/models 报的
   # max_input_tokens / max_tokens 写（2026-11-25 实测 Claude 家族 1,000,000 / 64,000，
   # gpt-6.1-sol 272,000 / 128,000）；没声明的项才由 omp 的兜底 200000/64000 补。
