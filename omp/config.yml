@@ -95,7 +95,7 @@ display:
   showTokenUsage: true
   showTurnTime: true
   hideToolActivity: true
-hideThinkingBlock: false
+hideThinkingBlock: true
 symbolPreset: nerd
 statusLine:
   preset: custom
