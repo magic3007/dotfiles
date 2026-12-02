@@ -97,6 +97,7 @@
     ~/.gdbinit: gdb/gdbinit
     ~/.Rprofile: Rprofile
     ~/.local/bin/yolo: scripts/tools/yolo-generic.sh
+    ~/.local/bin/agy-statusline: scripts/tools/agy-statusline.sh
     ~/.chatgpt.sh: chatgpt/chatgpt.sh
 
     # ---- Package-manager mirrors ----

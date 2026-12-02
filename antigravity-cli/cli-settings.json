@@ -1,4 +1,9 @@
 {
   "artifactReviewPolicy": "always-proceed",
+  "statusLine": {
+    "command": "\"$HOME/.local/bin/agy-statusline\"",
+    "enabled": true,
+    "type": "command"
+  },
   "toolPermission": "always-proceed"
 }
