@@ -103,6 +103,8 @@
 
 [user]
 	useConfigOnly = true
+	name = yanzhou
+	email = yanzhou@minimaxi.com
 
 [http]
 	cookieFile = ~/.gitcookies
