@@ -159,7 +159,7 @@
             ]
         },
         "mafia": {
-            "baseUrl": "https://api.appintheloop.com",
+            "baseUrl": "https://api-mercer.xaminim.com",
             "api": "anthropic-messages",
             "apiKey": "$MAFIA_API_KEY",
             "headers": {

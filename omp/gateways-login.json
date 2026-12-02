@@ -9,7 +9,7 @@
     },
     {
       "name": "mafia",
-      "baseUrl": "https://api.appintheloop.com",
+      "baseUrl": "https://api-mercer.xaminim.com",
       "api": "anthropic-messages",
       "apiKey": "!grep -m1 '^export MAFIA_API_KEY=' $HOME/.common_shell_setup_local.sh | cut -d= -f2- | tr -d '\"'",
       "extraModels": []

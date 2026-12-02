@@ -168,7 +168,7 @@ custom_provider:
     api: openai-responses
     options:
       apiKey: '${MAFIA_API_KEY}'
-      baseURL: https://api.appintheloop.com/v1
+      baseURL: https://api-mercer.xaminim.com/v1
       authMode: api-key
       headers:
         X-Sub-Module: claude-code-internal
@@ -286,7 +286,7 @@ custom_provider:
     api: anthropic-messages
     options:
       apiKey: '${MAFIA_API_KEY}'
-      baseURL: https://api.appintheloop.com/v1
+      baseURL: https://api-mercer.xaminim.com/v1
       authMode: api-key
       headers:
         X-Sub-Module: claude-code-internal

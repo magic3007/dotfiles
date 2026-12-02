@@ -59,7 +59,7 @@ providers:
         defaultLevel: max
         requiresEffort: true
   mafia:
-    baseUrl: https://api.appintheloop.com
+    baseUrl: https://api-mercer.xaminim.com
     api: anthropic-messages
     auth: apiKey
     # 不写真实 key。值先走 omp 的 resolveConfigValue()：

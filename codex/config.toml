@@ -43,7 +43,7 @@ base_url = "https://chatgpt.com/backend-api/codex"
 
 [model_providers.mafia]
 name = "Mafia"
-base_url = "https://api.appintheloop.com/v1"
+base_url = "https://api-mercer.xaminim.com/v1"
 env_key = "MAFIA_API_KEY"
 wire_api = "responses"
 

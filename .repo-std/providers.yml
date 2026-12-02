@@ -17,8 +17,8 @@ providers:
     host: https://ai.kafara.men
     credential: KAFARA_API_KEY
   mafia:
-    host: https://api.appintheloop.com
+    host: https://api-mercer.xaminim.com
     credential: MAFIA_API_KEY
     urls:
-      mcode/config.yaml: https://api.appintheloop.com/v1
-      codex/config.toml: https://api.appintheloop.com/v1
+      mcode/config.yaml: https://api-mercer.xaminim.com/v1
+      codex/config.toml: https://api-mercer.xaminim.com/v1
