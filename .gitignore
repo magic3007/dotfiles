@@ -61,5 +61,8 @@ omp/skills/*
 !omp/skills/skill-creator/
 !omp/skills/toil-offloading-omp/
 
+# omp writes a lock next to its config at runtime.
+omp/config.yml.lock
+
 # Test cache from vendored skill suites; never part of the repo.
 .pytest_cache/
