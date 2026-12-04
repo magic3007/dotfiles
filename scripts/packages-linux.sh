@@ -701,6 +701,11 @@ install_jnv() {
 }
 
 install_tailscale() {
+    if [ "${INSTALL_TAILSCALE:-0}" != "1" ]; then
+        info "Tailscale skipped (opt-in: INSTALL_TAILSCALE=1)"
+        return 0
+    fi
+
     if command -v tailscale >/dev/null 2>&1; then
         info "Tailscale already installed"
         return 0

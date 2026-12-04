@@ -157,12 +157,13 @@ Plain `cc`, `cx`, `oc` start the default backend (`agyh`/`agyc` select the per-a
 | **Obsidian** | `obsidian/` — plugins, appearance, core plugin settings; copied by hand, not linked |
 | **wechat-reminder** | Dual-channel (WeChat PushDeer + Feishu webhook), Claude Code hook integration |
 
-### Networking (Tailscale mesh)
+### Networking (Tailscale mesh, opt-in)
 
-Every machine installs the Tailscale client and joins the same tailnet.
-`scripts/packages-{mac,linux}.sh` installs it; `./install` then
-runs `scripts/tailscale-setup.sh`, which is idempotent (a `Running` node is left
-alone).
+Tailscale is not installed by default. Opt in on the machines that need the
+mesh: `INSTALL_TAILSCALE=1 ./install`. That runs
+`scripts/packages-{mac,linux}.sh` and then `scripts/tailscale-setup.sh`, which
+is idempotent (a `Running` node is left alone). Without the flag `./install`
+skips both the client and the join.
 
 | Platform | Installer | CLI |
 |----------|-----------|-----|
@@ -180,7 +181,8 @@ export TAILSCALE_UP_FLAGS="--advertise-exit-node --advertise-routes=192.168.1.0/
 # export TAILSCALE_UP_FLAGS="--exit-node=devbox --exit-node-allow-lan-access"
 ```
 
-Then `./install`, or inspect first with `scripts/tailscale-setup.sh --dry-run`.
+Then `INSTALL_TAILSCALE=1 ./install`, or inspect first with
+`scripts/tailscale-setup.sh --dry-run`.
 Without a key the node stays logged out and the script prints the manual
 `tailscale up` command. `TAILSCALE_RECONFIGURE=1` re-applies flags on a connected
 node; because `tailscale up` does not persist flags, spell out all of them in

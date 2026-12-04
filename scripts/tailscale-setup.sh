@@ -70,7 +70,7 @@ find_cli() {
 }
 
 CLI=$(find_cli) || {
-    warn "tailscale CLI not found; run ./install or scripts/packages-{linux,mac}.sh"
+    info "not installed; opt in with INSTALL_TAILSCALE=1 ./install"
     exit 0
 }
 
