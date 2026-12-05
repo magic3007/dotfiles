@@ -22,3 +22,6 @@ providers:
     urls:
       mcode/config.yaml: https://api-mercer.xaminim.com/v1
       codex/config.toml: https://api-mercer.xaminim.com/v1
+  minimax:
+    host: https://api.minimax.cn/anthropic
+    credential: MINIMAX_MY_API_KEY

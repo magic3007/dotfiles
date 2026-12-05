@@ -1,5 +1,5 @@
 logLevel: info
-defaultModel: minimax/MiniMax-M78
+defaultModel: minimax/MiniMax-M4
 permissionMode: bypassPermissions
 dataContribution:
   enabled: true
@@ -100,8 +100,8 @@ provider:
             - xhigh
             - max
           defaultEffort: default
-      MiniMax-M78:
-        name: M78
+      MiniMax-M4:
+        name: M4
         attachment: true
         reasoning: true
         temperature: true
@@ -149,7 +149,7 @@ provider:
             - default
           defaultEffort: default
     model_order:
-      - MiniMax-M78
+      - MiniMax-M4
       - MiniMax-M3.1-Flash
       - MiniMax-M3
     whitelist:

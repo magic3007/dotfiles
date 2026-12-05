@@ -70,5 +70,5 @@ entry in `scripts/sync-skills.py`.
 
 ## Aliases
 
-`mxmc` (M3.1-Flash), `mpmc` (M78) and `momc` (`mafia-anthropic/claude-opus-5-5`)
+`mxmc` (M3.1-Flash), `mpmc` (M4) and `momc` (`mafia-anthropic/claude-opus-5-5`)
 live in the untracked `~/.common_shell_setup_local.sh`, next to the omp ones.
