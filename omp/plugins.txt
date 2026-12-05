@@ -10,7 +10,11 @@
 # Overrides the built-in read/grep tools while its features are enabled
 # (toggle with /fff-features inside omp). Its `autocomplete` feature stays off —
 # it breaks omp's `@` completion; see omp/README.md, "Plugins".
-npm:pi-fff
+# Installed from the fork, not npm: omp 19.2 dropped the legacy pi-tui packages
+# and `ctx.ui.setEditorComponent`, and npm's latest (0.1.14) still imports both,
+# so the extension fails to load. The fork stacks its `@` completion through
+# `ctx.ui.addAutocompleteProvider` instead.
+github:magic3007/pi-fff
 #
 # omp-model-gateway: adds a `/login` entry that registers any base-URL + API-key
 # gateway and discovers its chat models. It owns
@@ -28,7 +32,10 @@ npm:omp-model-gateway
 # This is the local fork of pi-herdr-agents ported to omp; the published package
 # is the only copy that runs children as omp. A filesystem path also works here
 # (for an unpublished local build) — see omp/README.md, "Plugins".
-npm:omp-herdr-agents
+# Installed from GitHub, not npm: npm's latest (3.5.1) still imports the removed
+# `@earendil-works/pi-tui` and fails to load under omp 19; `main` carries the
+# migration.
+github:magic3007/omp-herdr-agents
 #
 # omp-prompt-polish: `/polish [style] [draft]` and `ctrl+alt+p` rewrite the
 # composer draft into a better prompt and write it back into the composer.

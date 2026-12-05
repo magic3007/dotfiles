@@ -370,6 +370,12 @@ omp 的 `task` 工具带一个内建 `task` agent，它的 frontmatter 是 `mode
 - npm spec、**git spec**（`github:user/repo[#ref]`、`https://…/repo.git[#ref]`、`git+ssh://…`）与
   **本地路径**都支持；路径用于尚未发布的 fork（判断是否已装看目录名），git spec 的判重名取仓库名
   （omp 装完的插件名来自仓库 `package.json` 的 `name`，与仓库名一致）。
+- `pi-fff` 与 `omp-herdr-agents` 走 **git spec**（`github:magic3007/…`），不装 npm 版：omp 19.2
+  删掉了旧 pi-tui 包（`@mariozechner/pi-tui`、`@earendil-works/pi-tui`）与
+  `ctx.ui.setEditorComponent`，npm 上的最新版仍 import 它们，扩展在启动时报
+  `Failed to load extension … which omp no longer provides`。两个仓库的 `main` 已迁移
+  （含 `omp-herdr-agents` 的 child 侧 `--hook` 扩展 `subagent-done.ts`）；
+  升级 omp 后再见同类报错，先查这两个 spec 指向的仓库。
 - **`omp-herdr-agents` 的三条硬条件**（`subagent` 工具注册成功 ≠ 能启动）：
   1. 必须在 Herdr 里启动 omp（`HERDR_ENV=1`），且 `herdr` 在 PATH。窗口外工具照常注册，
      启动时才报不可用。
