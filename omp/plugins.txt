@@ -15,7 +15,7 @@ npm:pi-fff
 # omp-model-gateway: adds a `/login` entry that registers any base-URL + API-key
 # gateway and discovers its chat models. It owns
 # ~/.omp/agent/gateways-login.json, which is where the `mafia` and `kafara`
-# providers come from. Other providers (`minimax-test`, `volcengine`) are static
+# providers come from. Other providers (`minimax`, `volcengine`) are static
 # blocks in omp/models.yml, not gateways. Without this plugin, roles that point
 # at mafia/kafara models cannot resolve; see omp/README.md, "Gateway provider
 #（gateways-login.json）".

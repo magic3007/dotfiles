@@ -15,15 +15,15 @@ enabledModels:
   - deepseek/deepseek-v4-flash-vision-exp
   - zai/glm-5.3-flash
   - mafia/MiniMax-M3.1-Flash
-  - minimax-test/*
+  - minimax/MiniMax-M4
   - devin/*
   - mafia/*
   - kafara/*
   - volcengine/kimi-k3.1-pro
 modelRoles:
-  default: minimax-test/MiniMax-M78:auto
+  default: minimax/MiniMax-M4:auto
   tiny: mafia/claude-opus-5-5:medium
-  smol: minimax-test/MiniMax-M3.1-Flash:auto
+  smol: minimax/MiniMax-M4:low
   slow: kafara/gpt-6-sol:max
   vision: mafia/claude-opus-5-5:max
   mafia-opus: mafia/claude-opus-5-5:auto
@@ -42,11 +42,11 @@ modelRoles:
   mafia-carbon: mafia/gemini-4-carbon:auto
   kafara-carbon: kafara/devin/gemini-4-carbon:auto
   kafara-hydrogen: kafara/gemini-4-hydrogen-xhigh:auto
-  minimax-pro: minimax-test/MiniMax-M78:auto
+  minimax-pro: minimax/MiniMax-M4:max
   zai-flash: zai/glm-5.3-flash:max
   task: deepseek/deepseek-flash:auto
   advisor: mafia/claude-opus-5-5:high
-  worker: minimax-test/MiniMax-M78:xhigh
+  worker: minimax/MiniMax-M4:xhigh
   reviewer: deepseek/deepseek-flash:max
 cycleOrder:
   - mafia-opus
@@ -62,12 +62,11 @@ retry:
   fallbackChains:
     mafia/claude-opus-5-5:
       - kafara/devin/claude-opus-5-5
-      - minimax-test/MiniMax-M78
+      - minimax/MiniMax-M4
     mafia/gpt-6-astra:
       - kafara/gpt-6-astra
-      - minimax-test/MiniMax-M78
-    minimax-test/MiniMax-M78:
-      - minimax-test/MiniMax-M3.1-Flash
+      - minimax/MiniMax-M4
+    minimax/MiniMax-M4:
       - deepseek/deepseek-flash
     default:
       - deepseek/deepseek-flash
