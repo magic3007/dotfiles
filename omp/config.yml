@@ -4,7 +4,6 @@ startup:
 enabledModels:
   - mafia/claude-opus-5-5
   - devin/claude-opus-5-5
-  - devin/claude-opus-5-5-fast
   - mafia/claude-fable-5-1
   - devin/claude-fable-5-1
   - devin/gpt-6-1-sol
@@ -28,9 +27,7 @@ modelRoles:
   vision: mafia/claude-opus-5-5:max
   mafia-opus: mafia/claude-opus-5-5:auto
   devin-opus: devin/claude-opus-5-5:auto
-  devin-opus-fast: devin/claude-opus-5-5-fast:auto
   kafara-opus: kafara/devin/claude-opus-5:auto
-  kafara-opus-fast: kafara/devin/claude-opus-5-5-fast:auto
   mafia-fable: mafia/claude-fable-5-1:auto
   devin-fable: devin/claude-fable-5-1:auto
   devin-sol: devin/gpt-6-1-sol:auto
@@ -51,7 +48,6 @@ modelRoles:
 cycleOrder:
   - mafia-opus
   - devin-opus
-  - devin-opus-fast
   - mafia-fable
   - devin-fable
   - devin-sol
