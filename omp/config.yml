@@ -59,9 +59,6 @@ retry:
     mafia/claude-opus-5-5:
       - kafara/devin/claude-opus-5-5
       - minimax/MiniMax-M4
-    mafia/gpt-6-astra:
-      - kafara/gpt-6-astra
-      - minimax/MiniMax-M4
     minimax/MiniMax-M4:
       - deepseek/deepseek-flash
     default:
