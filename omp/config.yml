@@ -13,7 +13,7 @@ enabledModels:
   - deepseek/deepseek-v4-flash
   - deepseek/deepseek-flash
   - deepseek/deepseek-v4-flash-vision-exp
-  - zai/glm-5.3-flash
+  - kafara/GLM-5.3-Flash
   - mafia/MiniMax-M3.1-Flash
   - minimax/MiniMax-M4
   - devin/*
@@ -43,7 +43,7 @@ modelRoles:
   kafara-carbon: kafara/devin/gemini-4-carbon:auto
   kafara-hydrogen: kafara/gemini-4-hydrogen-xhigh:auto
   minimax-pro: minimax/MiniMax-M4:max
-  zai-flash: zai/glm-5.3-flash:max
+  zai-flash: kafara/GLM-5.3-Flash:max
   task: deepseek/deepseek-flash:auto
   advisor: mafia/claude-opus-5-5:high
   worker: minimax/MiniMax-M4:xhigh
