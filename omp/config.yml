@@ -119,7 +119,7 @@ plan:
 update:
   auto: true
 bash:
-  gitGuard: true
+  gitGuard: false
   patterns:
     - match: git clean -n*
       approval: allow
