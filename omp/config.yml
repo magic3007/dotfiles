@@ -86,7 +86,7 @@ dev:
 display:
   showTokenUsage: true
   showTurnTime: true
-  hideToolActivity: true
+  toolActivity: hidden
 hideThinkingBlock: true
 symbolPreset: nerd
 statusLine:
