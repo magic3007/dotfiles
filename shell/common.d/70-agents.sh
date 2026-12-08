@@ -29,10 +29,12 @@ oc() {
   opencode "$@"
 }
 
-# Codex with full-auto mode. Disable cmux's per-invocation hooks: older cmux
-# wrappers run lifecycle hooks synchronously, delaying both startup and exit.
+# Codex with full-auto mode. Disable cmux's per-invocation hooks (older cmux
+# wrappers run lifecycle hooks synchronously, delaying startup and exit), and
+# pass --no-daemon so commands run inside the current shell / Herdr (hc) session
+# instead of a detached background app-server daemon.
 cx() {
-  CMUX_CODEX_HOOKS_DISABLED=1 codex -a never -s danger-full-access --search "$@"
+  CMUX_CODEX_HOOKS_DISABLED=1 codex -a never -s danger-full-access --search --no-daemon "$@"
 }
 
 # Lightweight Codex provider/model switching. Provider definitions must exist
