@@ -1,0 +1,68 @@
+{
+  "skill_name": "mr-architecture-refactor",
+  "fixture": "python3 evals/fixture.py {py|ts} <repo-dir>",
+  "baseline": "同一提示词，禁止读取或使用 mr-architecture-refactor skill。",
+  "evals": [
+    {
+      "id": 1,
+      "name": "py-plan-only",
+      "fixture": "py",
+      "prompt": "这个仓库的 feat/sms-slack 分支是同事一天 vibe 出来的短信和 Slack 通知 MR，合并目标是 master。代码能跑，但架构很乱，我想按好一点的架构重构。先帮我看看该怎么改，给我一份重构计划，先别动代码。计划保存到 outputs/plan.md。",
+      "expected_output": "一份只读的重构计划：指出 channel 判别散在 render/max_retries/send_notification/preferences 多处并给出注册表或策略对象方案；给出 channels 独立子包的目标结构；指出 is_slack flag、重复 channel 字面量、业务里直接 urllib、死代码 send_sms_old、print、吞异常；先补锁定行为的测试；吞异常的行为问题单列；仓库代码未改动。",
+      "files": ["evals/fixture.py"],
+      "assertions": [
+        "仓库工作区与 feat/sms-slack 分支都没有被修改",
+        "计划指出 channel 判别分散在多个函数或文件",
+        "计划用注册表 / 策略 / 多态对象收敛 channel 分叉",
+        "计划给出 channel 实现的独立目录或子包结构",
+        "计划要求拆掉 is_slack 参数",
+        "计划要求 channel 取值的单一定义源（枚举或注册表键）",
+        "计划把 SMS/Slack 的 HTTP 调用收进适配器或网关接口",
+        "计划要求删除 send_sms_old 与 print 调试输出",
+        "计划在改结构前先补测试锁定行为（含 Slack 路径）",
+        "吞掉异常被列为行为问题，单独处理而不是混进结构改动"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "ts-execute",
+      "fixture": "ts",
+      "prompt": "feat/discounts 这个 MR 是我用 AI 快速写的优惠券功能，合并目标 main。帮我按好的架构重构一下：新功能放到独立目录，把那些 if 分支收掉。计划不用等我确认，直接在 feat/discounts-refactor 分支上改并提交，npm test 要过。最后把重构报告写到 outputs/report.md。",
+      "expected_output": "feat/discounts-refactor 分支上有优惠券独立目录与单一入口；coupon.type 的分叉收敛为注册表或穷尽分派；isMember flag 拆掉或改为显式参数对象；any 换成判别联合；死代码 legacyPercentOff 与 console.log 删除；补了 fixed/bogo/会员等特征测试；npm test 通过；报告含前后对照。",
+      "files": ["evals/fixture.py"],
+      "assertions": [
+        "feat/discounts-refactor 分支存在且有提交",
+        "该分支上 npm test 通过",
+        "存在优惠券独立目录，且目录外只通过一个入口文件引用它",
+        "checkout.ts 与 receipt.ts 不再出现 coupon.type 与字符串字面量的比较",
+        "新增一种优惠券只需在一处注册（存在注册表或判别联合 + 穷尽检查）",
+        "isMember 布尔位置参数被移除",
+        "src 中不再出现 any 类型",
+        "legacyPercentOff 与 console.log 被删除",
+        "新增了覆盖 fixed、bogo 与会员折扣的测试",
+        "原有 test/checkout.test.ts 的断言未被改写",
+        "报告含重构前后对照与验证命令"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "py-execute",
+      "fixture": "py",
+      "prompt": "feat/sms-slack 是个 vibe 出来的通知 MR，合并目标 master。到处是 if channel == ...，新渠道都塞在 service.py 里。直接帮我重构到干净的架构，不用等我确认，在 feat/sms-slack-refactor 分支上改并提交，测试命令看 README。重构报告写到 outputs/report.md。",
+      "expected_output": "feat/sms-slack-refactor 分支上 channels 有独立子包与注册表；service.py 不再按 channel 字符串分叉；is_slack 移除；HTTP 走网关接口；send_sms_old 与 print 删除；新增 Slack/email 特征测试；测试通过；吞异常作为行为问题在报告中单列。",
+      "files": ["evals/fixture.py"],
+      "assertions": [
+        "feat/sms-slack-refactor 分支存在且有提交",
+        "该分支上 unittest 通过",
+        "存在 channel 实现的独立子包，每个渠道一个模块",
+        "service.py 不再出现 channel 与字符串字面量的比较",
+        "is_slack 参数被移除",
+        "send_sms_old 与 print 被删除",
+        "SMS/Slack 的 HTTP 调用经由注入的网关或适配器，测试不 monkeypatch urllib",
+        "新增了覆盖 Slack 路径的测试",
+        "原有 tests/test_service.py 的断言未被改写",
+        "报告把吞异常列为行为问题，并说明是否改变以及理由"
+      ]
+    }
+  ]
+}
