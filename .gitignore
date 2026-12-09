@@ -35,6 +35,8 @@ skills/*
 !skills/metaception/
 !skills/mihomo-tun-user-systemd/
 !skills/ralph-loop/
+!skills/refactor/
+!skills/refactor-plan/
 !skills/repo-industrialize/
 !skills/save-debug-experience/
 !skills/save-pipeline-memory/
