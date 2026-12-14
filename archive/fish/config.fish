@@ -41,4 +41,4 @@ test -d $HOME/.antigravity/antigravity/bin; and fish_add_path $HOME/.antigravity
 
 
 # Added by Antigravity CLI installer
-set -gx PATH "/home/magic/.local/bin" $PATH
+set -gx PATH "$HOME/.local/bin" $PATH

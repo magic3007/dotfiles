@@ -997,7 +997,7 @@
 			<key>Window Type</key>
 			<integer>0</integer>
 			<key>Working Directory</key>
-			<string>/Users/minimax</string>
+			<string>~</string>
 		</dict>
 	</array>
 	<key>PointerActions</key>

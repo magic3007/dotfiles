@@ -166,10 +166,9 @@
         force: true
 
     # ---- Desktop and services ----
-    # .desktop Exec does not expand ~, so the guard uses the same absolute path
-    # as grok-bot/grok-bot.desktop; see grok-bot/README.md.
+    # The guard checks the launcher under $HOME; see grok-bot/README.md.
     ~/.config/autostart/grok-bot.desktop:
-        if: '[ -x /home/magic/.local/bin/grok-bot ]'
+        if: '[ -x "$HOME/.local/bin/grok-bot" ]'
         path: grok-bot/grok-bot.desktop
     ~/.local/bin/proxy-env: proxy/proxy-env.sh
     ~/.config/systemd/user/proxy-env.service:

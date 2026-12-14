@@ -89,7 +89,8 @@ install_curl_tools() {
     have kimi || fetch https://code.kimi.com/kimi-code/install.sh | quiet_rc bash || return 1
     have uv || fetch https://astral.sh/uv/install.sh | UV_NO_MODIFY_PATH=1 quiet_rc sh || return 1
     uv python install 3.12 3.11 3.10 &&
-        { [ -d "$HOME/.venv" ] || uv venv --python 3.12 --prompt base --seed "$HOME/.venv"; }
+        uv venv --allow-existing --python 3.12 --prompt base --seed "$HOME/.venv" &&
+        uv pip install --python "$HOME/.venv/bin/python3" --quiet pyyaml
 }
 
 install_agy() {

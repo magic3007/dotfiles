@@ -15,7 +15,7 @@ FILES = {
     "src/api.py": '''import json
 import urllib.request
 
-CACHE = "/home/yanzhou/.cache/paygate"
+CACHE = "/home/someone/.cache/paygate"
 
 
 def fetch_rate(currency):

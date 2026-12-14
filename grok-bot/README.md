@@ -4,7 +4,7 @@ Grok Bot (the xAI/Cursor desktop agent) starts at graphical login through XDG
 autostart: `grok-bot/grok-bot.desktop` is linked to
 `~/.config/autostart/grok-bot.desktop` by `install.conf.yaml` (the same file
 `./install` and the 15-minute `sync.sh` both read), guarded by
-`if: '[ -x /home/magic/.local/bin/grok-bot ]'`.
+`if: '[ -x "$HOME/.local/bin/grok-bot" ]'`.
 
 The launcher itself is an install artifact written by the
 `grok-bot-linux-install` skill, not part of this repository: it is the
@@ -13,10 +13,11 @@ Chromium flags this host needs (`--disable-gpu --in-process-gpu --no-sandbox`).
 
 ## Why the entry looks like this
 
-- **Absolute `Exec`.** `.desktop` `Exec` neither runs through a shell nor expands
-  `~`, and a GNOME session does not put `~/.local/bin` on `PATH`. The `if:`
-  guard repeats the same absolute path, so a machine without that launcher
-  (macOS included) gets no entry instead of a silently failing one.
+- **`Exec` through `sh`.** `.desktop` `Exec` neither runs through a shell nor
+  expands `~` or `$HOME`, and a GNOME session does not put `~/.local/bin` on
+  `PATH`. `Exec` therefore runs `/bin/sh -c 'exec "$HOME/.local/bin/grok-bot"'`
+  and the `if:` guard checks the same `$HOME`-relative launcher, so a machine
+  without it (macOS included) gets no entry instead of a silently failing one.
 - **The repository owns only the autostart entry.**
   `~/.local/share/applications/grok-bot.desktop` is an install artifact
   (versioned paths) written by the skill — do not add it here.

@@ -10,15 +10,14 @@ Type=Application
 Name=Grok Bot
 GenericName=AI Bot Desktop
 Comment=Grok Bot desktop agent
-# Exec 不经过 shell，也不展开 `~`，所以必须写绝对路径。也不能写 `grok-bot`
-# 让 PATH 找：GNOME 会话的 PATH 通常不含 ~/.local/bin（systemd user manager
-# 的环境里就没有），autostart 会静默失败。
+# Exec 不经过 shell，也不展开 `~` 或 `$HOME`，所以交给 sh 再展开；
+# 也不能写 `grok-bot` 让 PATH 找：GNOME 会话的 PATH 通常不含 ~/.local/bin
+# （systemd user manager 的环境里就没有），autostart 会静默失败。
 # 这个启动器由 grok-bot-linux-install 技能创建，里面已带
 # --disable-gpu --in-process-gpu --no-sandbox（本机必需，见该技能）。
-Exec=/home/magic/.local/bin/grok-bot
-# 图标只用于桌面环境的展示；AppImage 升级后旧版本目录被删也无妨（会退化
-# 成通用图标），不影响启动。
-Icon=/home/magic/Applications/grok-bot-0.78.1/grok-bot.png
+Exec=/bin/sh -c 'exec "$HOME/.local/bin/grok-bot"'
+# 图标只用于桌面环境的展示，用主题名解析，不在文件里写死家目录路径。
+Icon=grok-bot
 Terminal=false
 Categories=Development;
 # 与启动器注册的 .desktop 一致，让 GNOME 把窗口归到 Grok Bot 这个应用下。

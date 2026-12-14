@@ -8,7 +8,7 @@ Codex has no `include` directive and edits `~/.codex/config.toml` in place,
 writing machine-local state into it: `[projects.*]` trust levels,
 `[hooks.state]`, `[marketplaces.*]`, `[plugins.*]`, `[notice.*]`, `[tui]` nux and
 screen-reader state. A symlink pushed all of that into this repository — earlier
-commits carried `/Users/magic/...` and `/home/yanzhou/.codex/.tmp/...` entries —
+commits carried `/Users/<user>/...` and `/home/<user>/.codex/.tmp/...` entries —
 and on macOS Codex replaces the symlink with a regular file anyway.
 
 | File | Tracked | Holds |

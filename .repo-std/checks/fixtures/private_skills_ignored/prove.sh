@@ -19,4 +19,4 @@ done
 git -C "$tmp" add skills/published-but-ignored
 printf 'skills/published-but-ignored/\n' > "$tmp/.gitignore"
 
-python3 "$CHECK" --root "$tmp"
+"${REPO_PYTHON:-python3}" "$CHECK" --root "$tmp"

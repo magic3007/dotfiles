@@ -96,3 +96,12 @@
     Every gateway's base URL and credential reference come from
     .repo-std/providers.yml, in the form it declares for each harness file.
   check: provider_consistency
+
+- origin: >-
+    2026-12-15: tracked configs hardcoded a previous machine's home directory,
+    so the same file broke on every other user and the local uv venv pointed at
+    a path that did not exist.
+  rule: >-
+    Tracked files reference the home directory through `$HOME`, `~`, or the
+    language's equivalent, never a literal `/Users/<name>` or `/home/<name>`.
+  check: no_hardcoded_home

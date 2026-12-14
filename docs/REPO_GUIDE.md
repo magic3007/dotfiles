@@ -121,7 +121,7 @@ Each row is a whole task: where to start, what to touch, how to know it worked.
 | change an omp model or role | `omp/models.yml`, `omp/config.yml` | `config.yml` takes **no comments** — explanations go in `omp/README.md` | `omp models`, then start a session |
 | change a Codex/mcode/Antigravity/Pi or editor setting | the tracked file named in that tool's `TOOLS` row | never the live file under `~/` | `python3 scripts/config-merge.py --dry-run <tool>` |
 | add a CLI to install | `scripts/provision.sh` | a `step`, or a line in the function for its installer | `bash scripts/provision.sh` |
-| make a GUI app start at login | `grok-bot/README.md` | XDG autostart entry in `install.conf.yaml`, `if:`-guarded on the absolute launcher path | `bash .repo-std/gate.sh`, then log in again |
+| make a GUI app start at login | `grok-bot/README.md` | XDG autostart entry in `install.conf.yaml`, `if:`-guarded on the `$HOME` launcher path | `bash .repo-std/gate.sh`, then log in again |
 | make a GUI app see a credential env var | `scripts/gui-env.sh` | add the variable there; the `com.dotfiles.gui-env` LaunchAgent and `scripts/apply.sh` publish it | `launchctl getenv <VAR>` |
 | record a correction | `.repo-std/` | §5 | `bash .repo-std/gate.sh --prove` |
 
@@ -168,6 +168,10 @@ bash .repo-std/gate.sh --prove    # every check, against its violating fixture
 python3 scripts/sync-skills.py --dry-run
 ./install --only link             # idempotent; relinks without apply or provision
 ```
+
+Repository Python scripts need Python 3.11+ with PyYAML. `scripts/repo-python.sh`
+prints the interpreter they use: the uv venv at `~/.venv` provisioned by
+`./install`, otherwise a suitable interpreter on `PATH`.
 
 The checks need Python 3 with PyYAML. CI (`.github/workflows/gate.yml`) runs the
 first two and nothing else, so a check added locally is in CI in the same commit.

@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-VALIDATOR = Path("/home/yanzhou/dotfiles/skills/metaception/scripts/validate_skill.py")
+VALIDATOR = Path(__file__).resolve().parents[1] / "scripts/validate_skill.py"
 FORM_VOCAB = {"eliminate", "type", "test", "lint", "hook", "ci", "runtime-assert", "command"}
 EMPTY = re.compile(r"^(missing|todo|tbd|n/?a|待补|待验证|无|没做|-+|—+|\?+)$", re.I)
 

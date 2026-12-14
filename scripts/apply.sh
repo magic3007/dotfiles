@@ -22,8 +22,12 @@ sync_vim_plugins() {
 }
 
 step "seed configs" bash scripts/seed-configs.sh
-step "merge configs" python3 scripts/config-merge.py --quiet
-step "skill views" python3 scripts/sync-skills.py
+if PY="$(bash scripts/repo-python.sh)"; then
+    step "merge configs" "$PY" scripts/config-merge.py --quiet
+    step "skill views" "$PY" scripts/sync-skills.py
+else
+    status=1
+fi
 step "vim plugins" sync_vim_plugins
 step "xmatrix daemon secrets" bash scripts/xmatrix-daemon-secrets.sh
 step "gui env" bash scripts/gui-env.sh

@@ -19,13 +19,19 @@ cd "$ROOT"
 mode="run"
 [[ "${1:-}" == "--prove" ]] && mode="prove"
 
+if ! PY="$(bash "$ROOT/scripts/repo-python.sh" 2>/dev/null)"; then
+    printf 'FAIL  python: no Python >= 3.11 with PyYAML (run ./install)\n'
+    exit 1
+fi
+export REPO_PYTHON="$PY"
+
 fail=0
 for check in "$CHECKS"/*.py; do
     name="$(basename "$check" .py)"
     [[ "$name" == _* ]] && continue
 
     if [[ "$mode" == "run" ]]; then
-        if out="$(python3 "$check" --root "$ROOT" 2>&1)"; then
+        if out="$("$PY" "$check" --root "$ROOT" 2>&1)"; then
             if [[ "$out" == SKIP* ]]; then
                 printf 'SKIP  %s: %s\n' "$name" "${out#SKIP  }"
             else
@@ -42,7 +48,7 @@ for check in "$CHECKS"/*.py; do
     if [[ -x "$fixture/prove.sh" ]]; then
         out="$("$fixture/prove.sh" 2>&1)"
     elif [[ -d "$fixture" ]]; then
-        out="$(python3 "$check" --root "$fixture" 2>&1)"
+        out="$("$PY" "$check" --root "$fixture" 2>&1)"
     else
         printf 'BROKEN %s: no fixture at %s\n' "$name" "${fixture#$ROOT/}"
         fail=1

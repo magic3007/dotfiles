@@ -38,6 +38,6 @@ test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell
 # ~/.common_shell_setup_local.sh.
 
 # Activate the global uv venv at ~/.venv
-if [ -d "$HOME/.venv" ]; then
+if [ -f "$HOME/.venv/bin/activate" ]; then
     source "$HOME/.venv/bin/activate"
 fi
