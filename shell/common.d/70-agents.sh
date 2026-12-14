@@ -141,8 +141,9 @@ gkomp()   { omp --model kafara/devin/grok-4-7 "$@"; }  # Grok 4.7 via kafara (no
 # dsh (DeepSeek Harness): the launcher refuses to start without a profile name
 # (`error: --profile <name> is required`); there is no default-profile env var.
 # Bare `dsh` therefore boots the web profile, the only interactive one shipped
-# (others: headless, sdk, sdk-minimal, acp). Everything else passes through, so
-# `dsh headless "..."`, `dsh --version`, `dsh plugin ...` behave as documented.
+# (others: headless, sdk, sdk-minimal, acp). The `tui` profile (dsh-oc-tui
+# bundle, see dsh/README.md) is run through `dshtui`. Everything else passes
+# through, so `dsh headless "..."`, `dsh --version`, `dsh plugin ...` behave as documented.
 #
 # The web profile also binds this machine's LAN IPv4 instead of loopback, so
 # another host can open the printed URL. dsh refuses wildcard binds (--host takes
@@ -169,3 +170,7 @@ dsh() {
   fi
   command dsh "$@"
 }
+
+_dsh_skills_patch="$(cd -P "${_dotfiles_dir:-$HOME/dotfiles/shell}/.." 2>/dev/null && pwd)/dsh/skills.patch.yml"
+
+dshtui() { dsh --profile tui --patch "$_dsh_skills_patch" "$@"; }

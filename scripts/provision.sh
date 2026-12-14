@@ -77,6 +77,12 @@ install_npm_tools() {
     have lark-cli || npx --yes @larksuite/cli@latest install
 }
 
+install_dsh_tui() {
+    have dsh || return 1
+    [ -d "$HOME/.dsh/profiles/tui/node_modules/dsh-oc-tui" ] && return 0
+    dsh plugin --profile tui add -w dsh-oc-tui
+}
+
 install_curl_tools() {
     have agy || install_agy || return 1
     have opencode || fetch https://opencode.ai/install | quiet_rc bash || return 1
@@ -126,6 +132,7 @@ step "oh-my-zsh and plugins" install_oh_my_zsh
 step "fzf" install_fzf
 step "nvm and Node.js LTS" install_node
 step "npm tools" install_npm_tools
+step "dsh TUI plugin" install_dsh_tui
 step "curl-installed tools" install_curl_tools
 step "wechat-reminder" install_wechat_reminder
 step "bun, omp and omp plugins" install_omp

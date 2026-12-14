@@ -98,6 +98,13 @@ TOOLS = (
         fmt="json",
     ),
     Tool(
+        name="dsh-tui",
+        sources=("dsh/profiles/tui/package.json",),
+        directory=".dsh/profiles/tui",
+        filename="package.json",
+        fmt="json",
+    ),
+    Tool(
         name="vscode",
         sources=("editors/settings.json", "editors/vscode/settings.json"),
         directory="Library/Application Support/Code/User",

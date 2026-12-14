@@ -1,0 +1,4 @@
+- id: skill-filesystem
+  name: '@deepseek-ai/dsh-skill-filesystem'
+  config:
+    agentsHome: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:os').homedir(), '.agents')
