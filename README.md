@@ -97,7 +97,7 @@ Docker helpers: `docker-run`, `docker-slave`, `docker-run-gui`.
 | **Pi** | `pi/` — models, settings, extensions, agents | — |
 | **Opencode** | `opencode/` | — |
 | **Kimi Code** | `kimi-code/config.toml`, seeded | — |
-| **DeepSeek Harness** | CLI only (`dsh`); config is machine-local in `~/.dsh` | — |
+| **DeepSeek Harness** (`dsh`) | `dsh/` — `tui` profile manifest merged; alias `dshtui` | `dsh/README.md` |
 | **ChatGPT** | `chatgpt/chatgpt.sh` | — |
 
 > **任务完成提醒开关（默认关闭）**：`END_REMINDER_ENABLE` 控制 Claude Code、Codex 和 Pi 任务结束时的 wechat-reminder 飞书/微信通知。设为 `1` 启用（如 `END_REMINDER_ENABLE=1 claude`），未设置 / `0` 时静默。
