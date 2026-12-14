@@ -49,16 +49,16 @@ install_launchagent() {
         exit 1
     fi
 
-    local plist_src="$DOTFILES_DIR/sync/com.dotfiles.sync.plist"
-    local plist_dest="$HOME/Library/LaunchAgents/com.dotfiles.sync.plist"
-
     mkdir -p "$HOME/Library/LaunchAgents"
-    sed "s|__DOTFILES__|$DOTFILES_DIR|g" "$plist_src" > "$plist_dest"
+    for label in com.dotfiles.sync com.dotfiles.gui-env; do
+        local plist_src="$DOTFILES_DIR/sync/$label.plist"
+        local plist_dest="$HOME/Library/LaunchAgents/$label.plist"
+        sed "s|__DOTFILES__|$DOTFILES_DIR|g" "$plist_src" > "$plist_dest"
+        launchctl unload "$plist_dest" 2>/dev/null || true
+        launchctl load "$plist_dest"
+    done
+    echo "✅ Installed LaunchAgents at $HOME/Library/LaunchAgents"
 
-    # Unload first if already loaded, then reload
-    launchctl unload "$plist_dest" 2>/dev/null || true
-    launchctl load "$plist_dest"
-    echo "✅ Installed LaunchAgent at $plist_dest"
 }
 
 install_systemd_timer() {

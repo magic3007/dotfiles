@@ -26,5 +26,6 @@ step "merge configs" python3 scripts/config-merge.py --quiet
 step "skill views" python3 scripts/sync-skills.py
 step "vim plugins" sync_vim_plugins
 step "xmatrix daemon secrets" bash scripts/xmatrix-daemon-secrets.sh
+step "gui env" bash scripts/gui-env.sh
 
 exit "$status"
