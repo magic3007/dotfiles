@@ -16,6 +16,8 @@ providers:
   kafara:
     host: https://ai.kafara.men
     credential: KAFARA_API_KEY
+    urls:
+      codex/config.toml: https://ai.kafara.men/v1
   mafia:
     host: https://api-mercer.xaminim.com
     credential: MAFIA_API_KEY

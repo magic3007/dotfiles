@@ -47,6 +47,13 @@ base_url = "https://api-mercer.xaminim.com/v1"
 env_key = "MAFIA_API_KEY"
 wire_api = "responses"
 
+[model_providers.kafara]
+name = "Kafara"
+base_url = "https://ai.kafara.men/v1"
+env_key = "KAFARA_API_KEY"
+wire_api = "responses"
+supports_websockets = false
+
 # Responses-compatible providers used by native Codex subagent roles.
 # Credentials remain in environment variables and are never stored here.
 [model_providers.dspix]
