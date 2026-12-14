@@ -17,7 +17,7 @@ It stores configuration and installs it with
 | Stage | What | Who runs it | Network |
 |---|---|---|---|
 | link | `clean`, `create`, `link` directives of `install.conf.yaml` | `./install` and `sync.sh` | never |
-| apply | `scripts/apply.sh`: seeds, merges, skill views, vim plugins, xmatrix secrets | `./install` and `sync.sh` | never |
+| apply | `scripts/apply.sh`: seeds, merges, skill views, vim plugins, xmatrix secrets, GUI env | `./install` and `sync.sh` | never |
 | provision | `scripts/provision.sh`: packages, CLIs, harnesses, Herdr, one-time OS settings | `./install` only | yes; a failing step never stops the rest |
 
 `./install` runs all three and is idempotent. `sync.sh` pulls the repository and
@@ -122,6 +122,7 @@ Each row is a whole task: where to start, what to touch, how to know it worked.
 | change a Codex/mcode/Antigravity/Pi or editor setting | the tracked file named in that tool's `TOOLS` row | never the live file under `~/` | `python3 scripts/config-merge.py --dry-run <tool>` |
 | add a CLI to install | `scripts/provision.sh` | a `step`, or a line in the function for its installer | `bash scripts/provision.sh` |
 | make a GUI app start at login | `grok-bot/README.md` | XDG autostart entry in `install.conf.yaml`, `if:`-guarded on the absolute launcher path | `bash .repo-std/gate.sh`, then log in again |
+| make a GUI app see a credential env var | `scripts/gui-env.sh` | add the variable there; the `com.dotfiles.gui-env` LaunchAgent and `scripts/apply.sh` publish it | `launchctl getenv <VAR>` |
 | record a correction | `.repo-std/` | §5 | `bash .repo-std/gate.sh --prove` |
 
 Harness-specific depth that does not fit a table: `omp/README.md` (models,

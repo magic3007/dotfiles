@@ -251,7 +251,7 @@ dotfiles/
 ├── macos/           → yabai, skhd, Karabiner, iTerm2
 ├── mirrors/         → conda, pip, npm, cargo mirrors
 ├── proxy/           → proxy-env (live proxy port), mihomo
-├── sync/            → launchd / systemd units for the 15-minute sync
+├── sync/            → launchd / systemd units for the 15-minute sync and GUI env
 ├── obsidian/, docker/
 ├── scripts/tools/   → standalone helpers (backup, sshfs, yolo sandbox)
 ├── wechat-reminder/ → Dual-channel notification tool

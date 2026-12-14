@@ -28,6 +28,13 @@ Add shared keys only to `codex/config.toml`. Never add keys Codex writes itself.
 A shared key can only be overridden per machine through `config_local.toml`,
 never by editing the live file — the next sync would revert it.
 
+## Desktop app
+
+Codex Desktop launches from launchd and does not read shell rc files, so
+`KAFARA_API_KEY` reaches its `kafara` provider through `scripts/gui-env.sh`,
+installed as the `com.dotfiles.gui-env` LaunchAgent by `sync.sh --install` and
+re-applied by `scripts/apply.sh`.
+
 ## Native toil team
 
 `codex/config.toml` registers the Responses API providers and a flat native team
