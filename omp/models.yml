@@ -245,3 +245,7 @@ providers:
       input: [text, image]
       contextWindow: 1048576
       maxTokens: 131072
+  deepseek:
+    modelOverrides:
+      deepseek-flash:
+        name: DeepSeek V4.1 Flash 1214
