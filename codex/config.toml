@@ -10,10 +10,10 @@
 #
 # Keep out of this file anything Codex writes at runtime, because that would
 # push machine state into git — that is why [projects.*] trust levels,
-# [hooks.state], [marketplaces.*], [plugins.*], [notice.*], [desktop] and
-# [tui] nux/screen-reader state live only in the live file. Per-machine values
-# for a key defined here go in ~/.codex/config_local.toml, e.g. Linux hosts
-# disable the macOS-only [mcp_servers.node_repl] entry there with
+# [hooks.state], [marketplaces.*], [plugins.*], [notice.*], desktop UI state
+# and [tui] nux/screen-reader state live only in the live file. Per-machine
+# values for a key defined here go in ~/.codex/config_local.toml, e.g. Linux
+# hosts disable the macOS-only [mcp_servers.node_repl] entry there with
 # `enabled = false`.
 #
 # [[skills.config]] toggles are user-authored per-machine policy: they live in
@@ -110,6 +110,12 @@ startup_timeout_sec = 10
 
 [shell_environment_policy]
 inherit = "core"
+
+# Codex Desktop's picker defaults include ultra/persistent, but the kafara
+# gateway accepts only low/medium/high/xhigh/max and Codex serializes
+# persistent as "disabled", which the gateway rejects with HTTP 400.
+[desktop]
+enabled-reasoning-efforts = ["low", "medium", "high", "xhigh", "max"]
 
 [tui]
 status_line = ["model-with-reasoning", "context-used", "weekly-limit", "thread-id", "current-dir"]
