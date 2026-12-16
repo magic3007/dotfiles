@@ -71,6 +71,7 @@ Docker helpers: `docker-run`, `docker-slave`, `docker-run-gui`.
 | **ideavim** | JetBrains Vim emulation |
 | **Cursor** | macOS — keybindings + settings |
 | **Antigravity** | macOS — keybindings + settings |
+| **Orca** | macOS — installed via the stablyai Homebrew tap |
 
 ### Git
 | Tool | Config |

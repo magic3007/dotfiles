@@ -49,6 +49,17 @@ install_ghostty() {
     brew install --cask ghostty || warn "Failed to install Ghostty"
 }
 
+install_orca() {
+    if [ -d "/Applications/Orca.app" ]; then
+        info "Orca already installed"
+        return 0
+    fi
+
+    info "Installing Orca..."
+    brew tap stablyai/orca || warn "Failed to tap stablyai/orca"
+    brew install --cask stablyai/orca/orca || warn "Failed to install Orca"
+}
+
 install_rust() {
     if command -v rustup >/dev/null 2>&1; then
         # Ensure default toolchain is set
@@ -140,6 +151,7 @@ main() {
     install_packages
     install_neovim
     install_ghostty
+    install_orca
     install_rtk
     install_tailscale || true
 
