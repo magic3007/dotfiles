@@ -114,9 +114,9 @@ The names follow a suffix convention, so the file itself is the list:
 | `*pi` | Pi | `dspi`, `glmpi`, `o5pi` |
 | `*omp` | omp | `dsomp`, `glmomp`, `dvomp` |
 | `cx*` | Codex | `cxds`, `cxglm` |
-| `ag*` | Antigravity CLI | `agyh`, `agyc` |
+| `ag*` | Antigravity CLI | `agyh`, `agyh2`, `agyc`, `agyn` |
 
-Plain `cc`, `cx`, `oc` start the default backend (`agyh`/`agyc` select the per-account Antigravity CLI profile). Credentials come from
+Plain `cc`, `cx`, `oc` start the default backend (`agyh`/`agyh2`/`agyc`/`agyn` select the per-account Antigravity CLI profile). Credentials come from
 `~/.common_shell_setup_local.sh`, which is never committed.
 
 ### macOS Window Management

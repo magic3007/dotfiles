@@ -5,9 +5,10 @@ Delivery: **merge**, never link. See `docs/REPO_GUIDE.md` §2 for why.
 Binary: `~/.local/bin/agy`, installed by
 `curl -fsSL https://antigravity.google/cli/install.sh | bash` from a step in
 `scripts/provision.sh`. The per-account shell wrappers in `shell/common.d/70-agents.sh`
-are `agyh` (`~/.gemini`, `gemini-4-hydrogen-medium`) and `agyc` (`~/.gemini-2`,
-`gemini-4-carbon-medium`), using `agy`'s hidden global flag `--gemini_dir`
-(which must precede any subcommand).
+are `agyh` (`~/.gemini`, `gemini-4-helium-medium`), `agyc` (`~/.gemini-2`,
+`gemini-4-carbon-medium`), `agyn` (`~/.gemini-2`, `gemini-4-neon-medium`) and
+`agyh2` (`~/.gemini-3`, `gemini-4-helium-medium`), using `agy`'s hidden global
+flag `--gemini_dir` (which must precede any subcommand).
 
 ## Settings are merged, not linked
 
@@ -75,10 +76,11 @@ natively.
 Model ids carry the effort suffix (`gemini-4-hydrogen-medium`), so switching
 effort means switching id; `agy models` lists the variants.
 
-Wrappers `agyh` (`~/.gemini`, `gemini-4-hydrogen-medium`) and `agyc`
-(`~/.gemini-2`, `gemini-4-carbon-medium`) in `shell/common.d/70-agents.sh` cover the
-two accounts and models in use. Passing `--model <other>` after `agyh`/`agyc`
-overrides the default for that invocation.
+Wrappers `agyh` (`~/.gemini`, `gemini-4-helium-medium`), `agyc`/`agyn`
+(`~/.gemini-2`, `gemini-4-carbon-medium`/`gemini-4-neon-medium`) and `agyh2`
+(`~/.gemini-3`, `gemini-4-helium-medium`) in `shell/common.d/70-agents.sh` cover
+the three accounts and models in use. Passing `--model <other>` after
+`agyh`/`agyh2`/`agyc`/`agyn` overrides the default for that invocation.
 
 ## Installer pollution
 
