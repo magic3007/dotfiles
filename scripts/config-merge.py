@@ -91,6 +91,15 @@ TOOLS = (
         sort_keys=True,
     ),
     Tool(
+        name="antigravity-cli-keybindings",
+        sources=("antigravity-cli/keybindings.json",),
+        directory=".gemini*/antigravity-cli",
+        filename="keybindings.json",
+        fmt="json",
+        env="ANTIGRAVITY_CLI_DIR",
+        sort_keys=True,
+    ),
+    Tool(
         name="pi",
         sources=("pi/settings.json",),
         directory=".pi/agent",

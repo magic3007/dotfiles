@@ -5,9 +5,9 @@ Delivery: **merge**, never link. See `docs/REPO_GUIDE.md` §2 for why.
 Binary: `~/.local/bin/agy`, installed by
 `curl -fsSL https://antigravity.google/cli/install.sh | bash` from a step in
 `scripts/provision.sh`. The per-account shell wrappers in `shell/common.d/70-agents.sh`
-are `agyh` (`~/.gemini`, `gemini-4-helium-medium`), `agyc` (`~/.gemini-2`,
+are `agyh` (`~/.gemini`, `gemini-helium-medium`), `agyc` (`~/.gemini-2`,
 `gemini-4-carbon-medium`), `agyn` (`~/.gemini-2`, `gemini-4-neon-medium`) and
-`agyh2` (`~/.gemini-3`, `gemini-4-helium-medium`), using `agy`'s hidden global
+`agyh2` (`~/.gemini-3`, `gemini-helium-medium`), using `agy`'s hidden global
 flag `--gemini_dir` (which must precede any subcommand).
 
 ## Settings are merged, not linked
@@ -50,6 +50,17 @@ flag the `agyh`/`agyc` wrappers pass is redundant with it.
 `permissions.defaultMode: "bypassPermissions"` is accepted by the validator but
 has no effect — the binary contains no such literal. Do not rely on it.
 
+## Keybindings
+
+`antigravity-cli/keybindings.json` is merged into every existing
+`~/.gemini*/antigravity-cli/keybindings.json` by `scripts/config-merge.py`
+(`antigravity-cli-keybindings`), preserving any local overrides for other
+actions.
+
+`agent_view.focus_left` / `agent_view.focus_right` are remapped from the default
+`alt+[` / `alt+]` to `f6` / `f7`: on macOS, `Option+[` produces `“` (U+201C),
+which collides with the Chinese IME double quote typed via `Shift+'`.
+
 ## Probing accepted values
 
 `--settings '{...}'` overrides a setting for one session and validates in two
@@ -76,9 +87,9 @@ natively.
 Model ids carry the effort suffix (`gemini-4-hydrogen-medium`), so switching
 effort means switching id; `agy models` lists the variants.
 
-Wrappers `agyh` (`~/.gemini`, `gemini-4-helium-medium`), `agyc`/`agyn`
+Wrappers `agyh` (`~/.gemini`, `gemini-helium-medium`), `agyc`/`agyn`
 (`~/.gemini-2`, `gemini-4-carbon-medium`/`gemini-4-neon-medium`) and `agyh2`
-(`~/.gemini-3`, `gemini-4-helium-medium`) in `shell/common.d/70-agents.sh` cover
+(`~/.gemini-3`, `gemini-helium-medium`) in `shell/common.d/70-agents.sh` cover
 the three accounts and models in use. Passing `--model <other>` after
 `agyh`/`agyh2`/`agyc`/`agyn` overrides the default for that invocation.
 
