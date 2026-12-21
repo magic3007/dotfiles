@@ -60,7 +60,7 @@ _agy_run() {
   agy --gemini_dir="$gemini_dir" --dangerously-skip-permissions --model "$model" "$@"
 }
 
-agyh() { _agy_run "$HOME/.gemini"   gemini-4-hydrogen-medium "$@"; }
+agyh() { _agy_run "$HOME/.gemini"   gemini-4-helium-medium "$@"; }
 agyc() { _agy_run "$HOME/.gemini-2" gemini-4-carbon-medium   "$@"; }
 agyn() { _agy_run "$HOME/.gemini-2" gemini-4-neon-medium     "$@"; }
 agyh2() { _agy_run "$HOME/.gemini-3" gemini-4-helium-medium "$@"; }
