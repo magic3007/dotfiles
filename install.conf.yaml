@@ -164,6 +164,12 @@
         if: '[ -x ~/.bun/bin/omp ]'
         path: ~/.bun/bin/omp
         force: true
+    ~/.local/bin/t3-edge-relay:
+        if: '[ -f "$HOME/.config/t3/edge-relay.env" ]'
+        path: t3/edge-relay.py
+    ~/.config/systemd/user/t3-edge-relay.service:
+        if: 'test "$(uname)" = Linux && [ -f "$HOME/.config/t3/edge-relay.env" ]'
+        path: t3/t3-edge-relay.service
 
     # ---- Desktop and services ----
     # The guard checks the launcher under $HOME; see grok-bot/README.md.

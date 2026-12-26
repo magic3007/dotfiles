@@ -1,0 +1,14 @@
+[Unit]
+Description=T3 Connect cloudflared edge relay through an HTTP proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-%E/t3/edge-relay.env
+ExecStart=%h/.local/bin/t3-edge-relay
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

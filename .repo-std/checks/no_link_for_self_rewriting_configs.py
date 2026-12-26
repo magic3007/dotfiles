@@ -31,6 +31,8 @@ SELF_REWRITING = {
     "~/.config/herdr-app/settings.json": "herdr-app writes it via temp file + rename",
     "~/.config/herdr-app/keys.json": "herdr-app writes it via temp file + rename",
     "~/.pi/agent/settings.json": "pi writes its changelog version and current model through the link",
+    "~/.t3/service.env": "t3 upserts its own keys into it on service install, up and update",
+    "~/.t3/userdata/settings.json": "the T3 app rewrites providers, favourites and project overrides",
 }
 
 

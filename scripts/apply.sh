@@ -31,5 +31,6 @@ fi
 step "vim plugins" sync_vim_plugins
 step "xmatrix daemon secrets" bash scripts/xmatrix-daemon-secrets.sh
 step "gui env" bash scripts/gui-env.sh
+step "t3 service" bash scripts/t3-service.sh
 
 exit "$status"
