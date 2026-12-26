@@ -60,6 +60,16 @@ install_orca() {
     brew install --cask stablyai/orca/orca || warn "Failed to install Orca"
 }
 
+install_t3_code() {
+    if brew list --cask t3-code >/dev/null 2>&1; then
+        info "T3 Code already installed"
+        return 0
+    fi
+
+    info "Installing T3 Code..."
+    brew install --cask t3-code || warn "Failed to install T3 Code"
+}
+
 install_rust() {
     if command -v rustup >/dev/null 2>&1; then
         # Ensure default toolchain is set
@@ -152,6 +162,7 @@ main() {
     install_neovim
     install_ghostty
     install_orca
+    install_t3_code
     install_rtk
     install_tailscale || true
 
