@@ -121,6 +121,7 @@ Each row is a whole task: where to start, what to touch, how to know it worked.
 | change an omp model or role | `omp/models.yml`, `omp/config.yml` | `config.yml` takes **no comments** — explanations go in `omp/README.md` | `omp models`, then start a session |
 | change a Codex/mcode/Antigravity/Pi or editor setting | the tracked file named in that tool's `TOOLS` row | never the live file under `~/` | `python3 scripts/config-merge.py --dry-run <tool>` |
 | add a CLI to install | `scripts/provision.sh` | a `step`, or a line in the function for its installer | `bash scripts/provision.sh` |
+| change T3 Code's relay or the keys its service gets | `t3/` and `~/.config/t3/edge-relay.env` | the local env file turns the block on; `scripts/t3-service.sh` upserts its keys into the live service env and seeds the cloudflared config | `bash scripts/t3-service.sh`, then `t3 connect status` |
 | make a GUI app start at login | `grok-bot/README.md` | XDG autostart entry in `install.conf.yaml`, `if:`-guarded on the `$HOME` launcher path | `bash .repo-std/gate.sh`, then log in again |
 | make a GUI app see a credential env var | `scripts/gui-env.sh` | add the variable there; the `com.dotfiles.gui-env` LaunchAgent and `scripts/apply.sh` publish it | `launchctl getenv <VAR>` |
 | record a correction | `.repo-std/` | §5 | `bash .repo-std/gate.sh --prove` |
