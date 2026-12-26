@@ -9,6 +9,14 @@ if [ -d "$_nvm_node" ]; then
 fi
 unset _nvm_node _latest
 
+# Non-interactive zsh skips ~/.zshrc (and therefore shell/common.sh), so load
+# machine-local env vars here for non-interactive callers such as `agy acp`.
+# Interactive shells load it last via shell/common.sh to avoid double-loading
+# and preserve override order over common.d/*.sh.
+if [[ ! -o interactive && -r "$HOME/.common_shell_setup_local.sh" ]]; then
+  source "$HOME/.common_shell_setup_local.sh"
+fi
+
 # --- Codex remote proxy hook -----------------------------------------------
 # The remote project in the Codex desktop app / VS Code is served by a resident
 # `codex app-server` daemon on this host. That daemon only reads its environment
