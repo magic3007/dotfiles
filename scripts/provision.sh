@@ -123,6 +123,9 @@ install_herdr() {
     bash scripts/herdr-plugin-link.sh || return 1
     ! have omp || herdr integration install omp
 }
+install_t3() {
+    have t3 || fetch https://t3.codes/install.sh | quiet_rc sh || return 1
+}
 
 step "system packages (Linux)" bash scripts/packages-linux.sh
 step "system packages (macOS)" bash scripts/packages-mac.sh
@@ -139,6 +142,7 @@ step "wechat-reminder" install_wechat_reminder
 step "bun, omp and omp plugins" install_omp
 step "Herdr" install_herdr
 step "Herdr app" bash scripts/install-herdr-app.sh
+step "T3 Code CLI" install_t3
 step "Neovim runtime pins and patches" bash scripts/neovim-runtime.sh
 step "proxy-env unit" bash scripts/proxy-env-unit.sh
 step "macOS defaults" bash scripts/macos-defaults.sh
