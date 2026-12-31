@@ -91,10 +91,6 @@ These fixes keep startup and per-buffer rendering clean:
    `[mason] [ERROR]` line on every start. All servers are installed; use
    `:MasonInstall <server>` when adding one.
 
-`wakatime/vim-wakatime` was removed from `plugins.lua`: no API key is configured
-anywhere, so it only printed a warning on every start. It is still used by the
-shell via `zsh-wakatime`; only the Neovim plugin was dropped.
-
 ## Usage
 
 ```bash

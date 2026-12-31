@@ -45,7 +45,7 @@ install_oh_my_zsh() {
         CHSH=no RUNZSH=no KEEP_ZSHRC=yes sh || return 1
     local plugins="$HOME/.oh-my-zsh/custom/plugins" repo
     for repo in zsh-users/zsh-syntax-highlighting zsh-users/zsh-autosuggestions \
-        wbinglee/zsh-wakatime wting/autojump jeffreytse/zsh-vi-mode; do
+        wting/autojump jeffreytse/zsh-vi-mode; do
         clone_or_pull "https://github.com/$repo.git" "$plugins/${repo#*/}" || return 1
     done
     [ -d "$HOME/.autojump" ] || (cd "$plugins/autojump" && SHELL=/bin/zsh ./install.py >/dev/null)

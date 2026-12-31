@@ -26,7 +26,6 @@ plugins=(git
     zsh-autosuggestions
     colored-man-pages
     sudo
-    zsh-wakatime
 )
 # zsh-vi-mode stays out: emacs key bindings are preferred.
 

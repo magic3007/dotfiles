@@ -34,7 +34,7 @@ The pinned Dotbot has no `--dry-run`.
 ### Shell & Prompt
 | Tool | Config |
 |------|--------|
-| **zsh** | oh-my-zsh + autosuggestions + syntax-highlighting + vi-mode + autojump + wakatime |
+| **zsh** | oh-my-zsh + autosuggestions + syntax-highlighting + vi-mode + autojump |
 | **bash** | shared aliases, functions, and env vars via `shell/common.sh` |
 | **fish** | archived — frozen config kept at `archive/fish/` for existing logins |
 | **starship** | Cross-shell prompt with custom styling |
